@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Sieve of Eratosthenes — My Inventory</title>
+  <link rel="icon" href="vp-icon-warm.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="landscape.css">
+</head>
+<body class="showcase landscape">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="identity" href="landscape.html">
+      <img class="brand-icon" src="vp-icon-warm.png" alt="" width="42" height="42">
+      <span>My Inventory <small>Vidisha Pandey</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="landscape.html">Home</a>
+      <a class="active" href="landscape.html#posts">Posts</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <article class="detail notebook-page">
+      <a class="text-link" href="landscape.html#posts"><span aria-hidden="true">←</span> Back to posts</a>
+      <header class="detail-header">
+        <span class="eyebrow">Algorithms</span>
+        <h1>The Sieve of Eratosthenes</h1>
+        <p>Find every prime up to a limit by crossing out multiples.</p>
+      </header>
+      <section>
+        <h2>Try it with 20</h2>
+        <p>Write down the numbers from 2 to 20. Keep 2 and cross out its multiples starting at 4. Keep 3, the next number still on the list, and cross out its multiples starting at 9. The numbers that remain are 2, 3, 5, 7, 11, 13, 17, and 19.</p>
+      </section>
+      <section>
+        <h2>Why start at p²?</h2>
+        <p>Every smaller multiple of a prime <var>p</var> has a smaller prime factor, so an earlier pass has already crossed it out. Once <var>p</var>² exceeds the limit, every composite number in range has been marked. Every composite has a prime factor at or below its square root.</p>
+      </section>
+      <section>
+        <h2>Python implementation</h2>
+        <pre><code>from math import isqrt
+
+def primes_up_to(limit):
+    if limit &lt; 2:
+        return []
+
+    is_prime = [True] * (limit + 1)
+    is_prime[0] = is_prime[1] = False
+
+    for prime in range(2, isqrt(limit) + 1):
+        if is_prime[prime]:
+            for multiple in range(prime * prime, limit + 1, prime):
+                is_prime[multiple] = False
+
+    return [number for number, prime in enumerate(is_prime) if prime]</code></pre>
+        <p>For a limit of <var>n</var>, the sieve takes O(<var>n</var> log log <var>n</var>) time and uses O(<var>n</var>) space for the flags.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <span>Vidisha Pandey - FDE</span>
+  </footer>
+</body>
+</html>

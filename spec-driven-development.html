@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spec-driven development with GitHub Spec Kit — My Inventory</title>
+  <link rel="icon" href="vp-icon-warm.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="landscape.css">
+</head>
+<body class="showcase landscape">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="identity" href="landscape.html">
+      <img class="brand-icon" src="vp-icon-warm.png" alt="" width="42" height="42">
+      <span>My Inventory <small>Vidisha Pandey</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="landscape.html">Home</a>
+      <a class="active" href="landscape.html#posts">Posts</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <article class="detail notebook-page">
+      <a class="text-link" href="landscape.html#posts"><span aria-hidden="true">←</span> Back to posts</a>
+      <header class="detail-header">
+        <span class="eyebrow">Engineering practices</span>
+        <h1>Spec-driven development with GitHub Spec Kit</h1>
+        <p>Turn a feature idea into a specification, an implementation plan, and a set of checks.</p>
+      </header>
+
+      <section>
+        <h2>Start with behavior you can check</h2>
+        <p>Spec-driven development begins with a written description of what a feature should do and how to tell whether it works. The plan then records the technical choices, and the implementation is checked against the behavior you agreed on. A coding agent can use those project files as context each time you start a new task. <a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-using-markdown-as-a-programming-language-when-building-with-ai/">GitHub’s introduction to spec-driven development</a>.</p>
+      </section>
+
+      <section>
+        <h2>Example idea for My Inventory</h2>
+        <p>Suppose readers want to find posts by topic. “Add filters” leaves the default view, empty state, and navigation open to interpretation. A short spec could spell out those cases.</p>
+        <ul>
+          <li>When a reader opens Posts, show every post in the existing order.</li>
+          <li>When they select a topic, show only posts tagged with that topic. Selecting <strong>All</strong> restores the full list.</li>
+          <li>When a topic has no posts, show an empty state with a way to return to <strong>All</strong>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Set up GitHub Spec Kit</h2>
+        <p>Spec Kit is GitHub’s open-source toolkit for running this workflow with a compatible coding agent. The terminal commands below create a new example project with the GitHub Copilot integration and assume <code>uv</code> is installed. <a href="https://github.com/github/spec-kit">Spec Kit source repository</a> · <a href="https://github.github.com/spec-kit/installation.html">Installation guide</a>.</p>
+        <pre><code>uv tool install specify-cli
+specify init portfolio-demo --integration copilot
+cd portfolio-demo</code></pre>
+      </section>
+
+      <section>
+        <h2>Work through the spec with your agent</h2>
+        <p>Open the project in your coding agent. The examples below use GitHub Copilot’s default skills syntax. Review what each step produces before moving on. <a href="https://github.github.com/spec-kit/quickstart.html">Spec Kit quickstart</a>.</p>
+        <ol>
+          <li>Use <code>/speckit-constitution</code> once per project to record shared rules, such as making controls work with a keyboard.</li>
+          <li>Use <code>/speckit-specify</code> to turn the topic-filter idea and its acceptance criteria into a feature specification. Use <code>/speckit-clarify</code> if an open question affects the behavior.</li>
+          <li>Use <code>/speckit-plan</code> to decide how the feature fits the site, then <code>/speckit-tasks</code> to break the plan into work items.</li>
+          <li>Use <code>/speckit-implement</code> to work through the tasks and <code>/speckit-converge</code> to compare the result with the spec and identify gaps. Review the code and verify the acceptance criteria yourself.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Keep the spec close to the code</h2>
+        <p>If a later decision changes the default topic or the empty-state behavior, update the spec and its checks in the same change. The next person or agent working on the feature can see the current decision in the repository.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <span>Vidisha Pandey - FDE</span>
+  </footer>
+</body>
+</html>

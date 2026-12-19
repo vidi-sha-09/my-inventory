@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Inventory — Home</title>
+  <link rel="icon" href="vp-icon-warm.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="landscape.css">
+</head>
+<body class="showcase landscape">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="identity" href="landscape.html">
+      <img class="brand-icon" src="vp-icon-warm.png" alt="" width="42" height="42">
+      <span>My Inventory <small>Vidisha Pandey</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="active" aria-current="page" href="landscape.html">Home</a>
+      <a href="#posts">Posts</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="landscape-hero" aria-label="Welcome">
+      <img class="landscape-art" src="night-landscape.png" alt="" width="480" height="216" fetchpriority="high">
+      <div class="vidisha-greeting">
+        <p>Hi, I am Vidisha!</p>
+        <span class="vidisha-sprite" aria-hidden="true"></span>
+      </div>
+    </section>
+    <div class="shell welcome-content">
+      <section class="welcome-intro" aria-labelledby="welcome-title">
+        <h1 id="welcome-title">Welcome to My Inventory</h1>
+        <p>I’m Vidisha Pandey. This is where I share what I’m learning about software engineering, from algorithms worked through by hand to notes from building things.</p>
+      </section>
+      <section id="posts" aria-labelledby="posts-title">
+        <h2 id="posts-title">Posts</h2>
+        <ul class="post-list">
+          <li>
+            <a class="project post-link" href="spec-driven-development.html">
+              <span class="eyebrow">Engineering practices</span>
+              <h3>Spec-driven development with GitHub Spec Kit</h3>
+              <p>Turn a feature idea into a specification, an implementation plan, and a set of checks.</p>
+              <span class="post-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="project post-link" href="sieve-of-eratosthenes.html">
+              <span class="eyebrow">Algorithms</span>
+              <h3>The Sieve of Eratosthenes</h3>
+              <p>Find every prime up to a limit by crossing out multiples.</p>
+              <span class="post-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer shell">
+    <span>Vidisha Pandey - FDE</span>
+  </footer>
+</body>
+</html>
